@@ -1,4 +1,5 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using G_NET_26_OOP_1;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace G_NET_26_OOP_2
 {
@@ -6,8 +7,68 @@ namespace G_NET_26_OOP_2
     {
         static void Main(string[] args)
         {
+            #region Part 02 : Practical (Extending the Movie Ticket Booking System)
+
+            Cinema cinema = new Cinema();
+
+            Console.WriteLine("========== Ticket Booking ==========");
+
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"\nEnter data for Ticket {i}:");
+
+                Console.Write("Movie Name: ");
+                string movieName = Console.ReadLine();
+
+                Console.Write("Ticket Type (0=Standard, 1=VIP, 2=IMAX): ");
+                int typeInput = int.Parse(Console.ReadLine());
+                TicketType type = (TicketType)typeInput;
+
+                Console.Write("Seat Row (A-Z): ");
+                char row = Console.ReadLine()[0];
+
+                Console.Write("Seat Number: ");
+                int number = int.Parse(Console.ReadLine());
+
+                Console.Write("Price: ");
+                double price = double.Parse(Console.ReadLine());
+
+                SeatLocation seat = new SeatLocation(row, number);
+                Ticket ticket = new Ticket(movieName, type, seat, price);
+                cinema.AddTicket(ticket);
+            }
+
+            Console.WriteLine("\n========== All Tickets ==========");
+            for (int i = 0; i < 3; i++)
+            {
+                Ticket t = cinema[i];
+                Console.WriteLine($"Ticket #{t.TicketId} | {t.MovieName} | {t.Type} | Seat: {t.Seat} | Price: {t.Price} EGP | After Tax: {t.PriceAfterTax} EGP ");
+            }
+
+            Console.WriteLine("\n========== Search by Movie ==========");
+            Console.Write("Enter movie name to search: ");
+            string searchName = Console.ReadLine();
+
+            Ticket found = cinema[searchName];
+            if (found != null)
+                Console.WriteLine($"Found: Ticket #{found.TicketId} | {found.MovieName} | {found.Type} | Seat: {found.Seat} | Price: {found.Price} EGP");
+            else
+                Console.WriteLine("Not found.");
+
+            Console.WriteLine("\n========== Statistics ==========");
+            Console.WriteLine($"Total Tickets Sold: {Ticket.GetTotalTicketsSold()}");
+
+            Console.WriteLine($"\nBooking Reference 1: {BookingHelper.GenerateBookingReference()}");
+            Console.WriteLine($"Booking Reference 2: {BookingHelper.GenerateBookingReference()}");
+
+            double groupTotal = BookingHelper.CalcGroupDiscount(5, 80.0);
+            Console.WriteLine($"\nGroup Discount (5 tickets x 80 EGP): {groupTotal} EGP (10% off applied)");
+
+            #endregion
+
 
         }
+
 
         #region Part 01 : Theoretical Questions
         #region Q1
@@ -100,5 +161,8 @@ namespace G_NET_26_OOP_2
         // The Item field (non-static) belongs to a specific object , it only exists when an Order object is created.
         #endregion
         #endregion
+
+
+
     }
 }
